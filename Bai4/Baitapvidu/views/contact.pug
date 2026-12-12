@@ -1,0 +1,30 @@
+doctype html
+html(lang="vi")
+  head
+    meta(charset="UTF-8")
+    meta(name="viewport", content="width=device-width, initial-scale=1.0")
+    title #{pageTitle} - #{profile.name}
+    link(rel="stylesheet", href="/styles.css")
+  body
+    header.header
+      .container
+        .brand #{profile.name} · #{profile.role}
+        nav.nav
+          a(href="/", class=(activeRoute === '/' ? 'active' : '')) Trang chủ
+          a(href="/about", class=(activeRoute === '/about' ? 'active' : '')) Giới thiệu
+          a(href="/skills", class=(activeRoute === '/skills' ? 'active' : '')) Kỹ năng
+          a(href="/hobbies", class=(activeRoute === '/hobbies' ? 'active' : '')) Sở thích
+          a(href="/contact", class=(activeRoute === '/contact' ? 'active' : '')) Liên hệ
+    main.container.card
+      h1 Liên hệ với mình
+      p Bạn có thể kết nối với #{profile.name} qua các thông tin dưới đây:
+      ul.info-list
+        li
+          strong Email:
+          |  #{profile.email}
+        li
+          strong GitHub:
+          |  #{profile.github}
+    footer.footer
+      .container
+        p © #{profile.name} - Xây dựng bằng Node.js, Express & Pug
