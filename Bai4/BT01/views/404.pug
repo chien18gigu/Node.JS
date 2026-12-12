@@ -1,0 +1,24 @@
+doctype html
+html(lang="vi")
+  head
+    meta(charset="UTF-8")
+    meta(name="viewport", content="width=device-width, initial-scale=1.0")
+    title 404 - Không tìm thấy trang
+    link(rel="stylesheet", href="/styles.css")
+  body
+    header.header
+      .container
+        .brand A Chiến · Sinh viên
+        nav.nav
+          a(href="/") Trang chủ
+          a(href="/about") Giới thiệu
+          a(href="/skills") Kỹ năng
+          a(href="/hobbies") Sở thích
+          a(href="/contact") Liên hệ
+    main.container.card.center
+      h1 404
+      p Đường dẫn #{url} không tồn tại trên hệ thống.
+      a.btn(href="/") Quay lại Trang chủ
+    footer.footer
+      .container
+        p © A Chiến - Xây dựng bằng Node.js, Express & Pug
