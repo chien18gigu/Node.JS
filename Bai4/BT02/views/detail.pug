@@ -1,0 +1,57 @@
+extends layout
+
+block content
+  .breadcrumb
+    a(href="/products") &larr; Quay lại danh sách sản phẩm
+
+  article.detail-card
+    .detail-header
+      div
+        .badges
+          span.code-badge Mã: #{product.id}
+          span.category-badge #{product.category}
+          span.stock-badge Còn #{product.stock} sản phẩm
+        h1.detail-title #{product.name}
+        p.detail-brand Thương hiệu: #{product.brand}
+      .detail-price-box
+        span Giá niêm yết
+        strong #{formatVND(product.price)}
+
+    .detail-body
+      h2 Mô tả chi tiết
+      p #{product.description}
+
+      table.spec-table
+        tr
+          th Mã sản phẩm
+          td #{product.id}
+        tr
+          th Tên sản phẩm
+          td #{product.name}
+        tr
+          th Danh mục
+          td #{product.category}
+        tr
+          th Thương hiệu
+          td #{product.brand}
+        tr
+          th Giá bán
+          td #{formatVND(product.price)}
+        tr
+          th Tình trạng kho
+          td #{product.stock > 0 ? `Còn hàng (${product.stock})` : 'Hết hàng'}
+
+  if relatedProducts && relatedProducts.length > 0
+    section.related-section
+      h2 Sản phẩm cùng danh mục "#{product.category}"
+      .product-grid
+        each rel in relatedProducts
+          article.product-card
+            .card-top
+              span.code-badge #{rel.id}
+              span.category-badge #{rel.category}
+            h3.product-name
+              a(href=`/products/${rel.id}`) #{rel.name}
+            .card-bottom
+              strong.price-value #{formatVND(rel.price)}
+              a.btn.btn-sm(href=`/products/${rel.id}`) Xem

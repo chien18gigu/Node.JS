@@ -1,0 +1,24 @@
+doctype html
+html(lang="vi")
+  head
+    meta(charset="UTF-8")
+    meta(name="viewport", content="width=device-width, initial-scale=1.0")
+    title #{pageTitle} | Tra cứu sản phẩm — A Chiến
+    link(rel="stylesheet", href="/styles.css")
+  body
+    header.site-header
+      .container.header-inner
+        a.brand(href="/products")
+          span.brand-badge BT02
+          span Tra Cứu Sản Phẩm
+        nav.nav-links
+          a(href="/products", class=activeNav === 'products' ? 'active' : '') Danh sách
+          a(href="/search?name=chuột", class=activeNav === 'search' ? 'active' : '') Tìm kiếm
+          a(href="/filter?maxPrice=2500000", class=activeNav === 'filter' ? 'active' : '') Lọc giá &le; 2.5M
+
+    main.container.main-content
+      block content
+
+    footer.site-footer
+      .container
+        p Bài 02 — Xây dựng website tra cứu sản phẩm (Express &amp; Pug MVC) · Thực hiện: A Chiến

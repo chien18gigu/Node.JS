@@ -1,0 +1,64 @@
+extends layout
+
+block content
+  section.hero-box
+    .hero-text
+      h1 #{modeTitle}
+      p #{modeDescription}
+    .hero-stat
+      span.stat-number #{products.length}
+      span.stat-label / #{totalCount} sản phẩm
+
+  section.toolbar-card
+    form.toolbar-grid(action="/search", method="GET")
+      .field
+        label(for="search-name") Tìm theo tên (/search?name=)
+        input#search-name(type="text", name="name", value=searchName, placeholder="Ví dụ: bàn phím, chuột, sony...")
+      .field.field-action
+        button.btn.btn-primary(type="submit") Tìm kiếm
+
+    form.toolbar-grid(action="/filter", method="GET")
+      .field
+        label(for="filter-price") Lọc giá tối đa VNĐ (/filter?maxPrice=)
+        input#filter-price(type="number", name="maxPrice", min="0", step="10000", value=maxPrice, placeholder="Ví dụ: 2500000")
+      .field.field-action
+        button.btn.btn-secondary(type="submit") Lọc theo giá
+
+    form.toolbar-grid(action="/products", method="GET")
+      .field
+        label(for="filter-category") Danh mục
+        select#filter-category(name="category")
+          option(value="all", selected=selectedCategory === 'all') Tất cả danh mục
+          each cat in categories
+            option(value=cat, selected=selectedCategory === cat) #{cat}
+      .field
+        label(for="sort-by") Sắp xếp
+        select#sort-by(name="sort")
+          option(value="", selected=selectedSort === '') Mặc định
+          option(value="price_asc", selected=selectedSort === 'price_asc') Giá: Thấp đến cao
+          option(value="price_desc", selected=selectedSort === 'price_desc') Giá: Cao đến thấp
+          option(value="name_asc", selected=selectedSort === 'name_asc') Tên: A - Z
+      .field.field-action
+        button.btn.btn-outline(type="submit") Áp dụng
+
+  section.quick-links
+    span.quick-label Gợi ý nhanh:
+    a.chip(href="/search?name=bàn phím") /search?name=bàn phím
+    a.chip(href="/filter?maxPrice=1000000") /filter?maxPrice=1000000
+    a.chip(href="/products/SP04") /products/SP04
+    a.chip(href="/products/SP999") /products/SP999 (Test 404)
+
+  section.product-grid
+    each item in products
+      article.product-card
+        .card-top
+          span.code-badge #{item.id}
+          span.category-badge #{item.category}
+        h2.product-name
+          a(href=`/products/${item.id}`) #{item.name}
+        p.product-desc #{item.description}
+        .card-bottom
+          .price-box
+            span.price-label Giá bán
+            strong.price-value #{formatVND(item.price)}
+          a.btn.btn-sm(href=`/products/${item.id}`) Chi tiết

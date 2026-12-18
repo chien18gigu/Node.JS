@@ -1,0 +1,11 @@
+extends layout
+
+block content
+  section.status-card
+    .status-icon 404
+    h1 #{heading}
+    p #{message}
+    .status-actions
+      a.btn.btn-primary(href=suggestionHref) #{suggestionText}
+      a.btn.btn-outline(href="/search?name=sony") Thử tìm "sony"
+      a.btn.btn-outline(href="/filter?maxPrice=3000000") Thử lọc &le; 3.000.000 ₫

@@ -1,0 +1,9 @@
+extends layout
+
+block content
+  section.status-card
+    .status-icon.error 500
+    h1 Đã xảy ra lỗi hệ thống
+    p #{message}
+    .status-actions
+      a.btn.btn-primary(href="/products") Về danh sách sản phẩm
