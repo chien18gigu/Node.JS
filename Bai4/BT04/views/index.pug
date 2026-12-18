@@ -1,0 +1,83 @@
+extends layout
+
+block content
+  section.hero
+    h1 Ứng dụng tính điểm học tập
+    p Nhập họ tên và các cột điểm thành phần (thang điểm 0 – 10). Hệ thống tính điểm trung bình theo trọng số #[strong 20% TX + 30% GK + 50% CK] và xếp loại học tập.
+
+  .grid-2
+    section.card
+      h2 Biểu mẫu nhập điểm
+
+      if errors && errors.length > 0
+        .alert-error
+          strong Dữ liệu nhập chưa hợp lệ:
+          ul
+            each errMsg in errors
+              li #{errMsg}
+
+      form.grade-form(action="/", method="POST", novalidate)
+        .form-group
+          label(for="fullName") Họ và tên sinh viên
+          input#fullName(type="text", name="fullName", value=formValues.fullName, placeholder="Ví dụ: Nguyễn Văn Chiến", required)
+
+        .form-row-3
+          .form-group
+            label(for="regularScore") Điểm thường xuyên (20%)
+            input#regularScore(type="number", name="regularScore", min="0", max="10", step="0.1", value=formValues.regularScore, placeholder="0 - 10", required)
+
+          .form-group
+            label(for="midtermScore") Điểm giữa kỳ (30%)
+            input#midtermScore(type="number", name="midtermScore", min="0", max="10", step="0.1", value=formValues.midtermScore, placeholder="0 - 10", required)
+
+          .form-group
+            label(for="finalScore") Điểm cuối kỳ (50%)
+            input#finalScore(type="number", name="finalScore", min="0", max="10", step="0.1", value=formValues.finalScore, placeholder="0 - 10", required)
+
+        .form-actions
+          button.btn.btn-primary(type="submit") Tính điểm &amp; Xếp loại
+          a.btn.btn-light(href="/") Xóa trắng
+
+    section.card
+      h2 Kết quả tính điểm &amp; Xếp loại
+
+      if result
+        .result-box
+          .result-top
+            div
+              span.small-label Sinh viên
+              h3.student-name #{result.fullName}
+            span(class=`rank-tag ${result.classification.badgeClass}`) #{result.classification.rank}
+
+          .avg-highlight
+            span Điểm trung bình (20% / 30% / 50%)
+            strong #{result.average.toFixed(2)}
+
+          p.rank-note #{result.classification.note}
+
+          table.score-table
+            tr
+              th Điểm thường xuyên (20%)
+              td #{result.regularScore}
+            tr
+              th Điểm giữa kỳ (30%)
+              td #{result.midtermScore}
+            tr
+              th Điểm cuối kỳ (50%)
+              td #{result.finalScore}
+            tr
+              th Điểm trung bình
+              td
+                strong #{result.average.toFixed(2)}
+            tr
+              th Xếp loại học tập
+              td
+                strong #{result.classification.rank}
+      else
+        .empty-state
+          p Chưa có kết quả tính toán. Hãy điền thông tin vào biểu mẫu bên cạnh và nhấn #[strong "Tính điểm &amp; Xếp loại"].
+          ul.rule-list
+            li Giỏi: Điểm TB &ge; 8.5
+            li Khá: 7.0 &le; Điểm TB &lt; 8.5
+            li Trung bình: 5.0 &le; Điểm TB &lt; 7.0
+            li Yếu / Kém: Điểm TB &lt; 5.0

@@ -1,0 +1,23 @@
+doctype html
+html(lang="vi")
+  head
+    meta(charset="UTF-8")
+    meta(name="viewport", content="width=device-width, initial-scale=1.0")
+    title #{pageTitle} — A Chiến
+    link(rel="stylesheet", href="/styles.css")
+  body
+    header.header
+      .container.header-inner
+        a.brand(href="/")
+          span.badge BT04
+          span Tính Điểm Học Tập
+        nav.nav
+          a(href="/") Nhập điểm (/)
+          a(href="/trigger-error") Test Error Middleware
+
+    main.container.main
+      block content
+
+    footer.footer
+      .container
+        p Bài 04 — Xây dựng ứng dụng tính điểm học tập (Express &amp; Pug MVC) · Trọng số: 20% - 30% - 50% · Sinh viên: A Chiến

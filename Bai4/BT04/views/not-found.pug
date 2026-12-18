@@ -1,0 +1,8 @@
+extends layout
+
+block content
+  section.card.center-box
+    span.code-badge.warn HTTP 404
+    h1 Không tìm thấy trang
+    p Đường dẫn #[code #{requestedPath}] không tồn tại trong ứng dụng.
+    a.btn.btn-primary(href="/") Quay lại trang tính điểm

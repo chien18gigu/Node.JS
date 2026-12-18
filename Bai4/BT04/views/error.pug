@@ -1,0 +1,8 @@
+extends layout
+
+block content
+  section.card.center-box
+    span.code-badge.err HTTP #{statusCode}
+    h1 Đã xảy ra lỗi (Error Middleware)
+    p #{errorMessage}
+    a.btn.btn-primary(href="/") Quay lại trang tính điểm
