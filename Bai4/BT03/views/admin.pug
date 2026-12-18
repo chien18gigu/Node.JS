@@ -1,0 +1,43 @@
+extends layout
+
+block content
+  section.page-head.success-head
+    h1 Bảng điều khiển quản trị (/admin)
+    p Xác thực mã truy cập thành công (#[code #{accessCode}]) · Trạng thái: #[strong HTTP 200 OK]
+
+  section.stats-row
+    .stat-tile
+      span Tổng yêu cầu
+      strong #{stats.totalRequests}
+    .stat-tile
+      span HTTP 200
+      strong #{stats.byStatus[200]}
+    .stat-tile
+      span HTTP 403
+      strong #{stats.byStatus[403]}
+    .stat-tile
+      span HTTP 404
+      strong #{stats.byStatus[404]}
+
+  section.card
+    h2 Nhật ký 25 yêu cầu gần nhất
+    if stats.recentLogs.length === 0
+      p Chưa có nhật ký nào.
+    else
+      table.log-table
+        thead
+          tr
+            th #
+            th Thời gian
+            th Phương thức
+            th Đường dẫn
+            th HTTP Status
+        tbody
+          each log in stats.recentLogs
+            tr
+              td #{log.id}
+              td #{log.timestamp}
+              td #[code #{log.method}]
+              td #[code #{log.path}]
+              td
+                span(class=`status-pill status-${log.status}`) #{log.status}

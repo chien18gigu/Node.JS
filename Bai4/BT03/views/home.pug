@@ -1,0 +1,45 @@
+extends layout
+
+block content
+  section.banner
+    div
+      h1 Hệ thống giám sát truy cập Web Express
+      p Theo dõi lượt yêu cầu, nhật ký thời gian — phương thức — đường dẫn, kiểm soát truy cập /admin và trạng thái HTTP 200 / 403 / 404.
+    .metric-box
+      span.metric-num #{stats.totalRequests}
+      span.metric-label Tổng yêu cầu đã ghi nhận
+
+  section.cards-3
+    article.card
+      h2 Các tuyến đường chính
+      ul.clean-list
+        li
+          a(href="/") /
+          span  — Tổng quan hệ thống (200)
+        li
+          a(href="/news") /news
+          span  — Bản tin cập nhật (200)
+        li
+          a(href="/stats") /stats
+          span  — Thống kê request &amp; HTTP status (200)
+        li
+          a(href="/admin") /admin
+          span  — Khu vực quản trị (403 nếu thiếu mã)
+
+    article.card
+      h2 Kiểm thử mã truy cập /admin
+      p Nhập mã truy cập giả lập để vào trang quản trị (mã mặc định: #[code chien2026]):
+      form.inline-form(action="/admin", method="GET")
+        input(type="text", name="code", placeholder="Nhập mã truy cập (vd: chien2026)")
+        button.btn.btn-primary(type="submit") Vào /admin
+      .mini-links
+        a(href="/admin") Thử không mã (403)
+        a(href="/admin?code=sai_ma") Thử sai mã (403)
+        a(href="/admin?code=chien2026") Thử đúng mã (200)
+
+    article.card
+      h2 Kiểm thử HTTP 404 &amp; Server Logs
+      p Truy cập một đường dẫn không tồn tại để kiểm tra phản hồi 404 và xem dòng log được in ra console / Server Logs:
+      .mini-links
+        a(href="/duong-dan-khong-ton-tai") /duong-dan-khong-ton-tai (404)
+        a(href="/stats") Xem bảng thống kê /stats

@@ -1,0 +1,67 @@
+extends layout
+
+block content
+  section.page-head
+    h1 Thống kê lưu lượng truy cập (/stats)
+    p Thời điểm khởi động thống kê: #{stats.startedAt} · Trạng thái: #[strong HTTP 200 OK]
+
+  section.stats-row
+    .stat-tile
+      span Tổng số yêu cầu
+      strong #{stats.totalRequests}
+    .stat-tile
+      span Phản hồi 200 (OK)
+      strong #{stats.byStatus[200]}
+    .stat-tile
+      span Bị chặn 403 (Forbidden)
+      strong #{stats.byStatus[403]}
+    .stat-tile
+      span Không tìm thấy 404
+      strong #{stats.byStatus[404]}
+
+  section.cards-2
+    article.card
+      h2 Thống kê theo phương thức HTTP
+      table.log-table
+        thead
+          tr
+            th Phương thức
+            th Số yêu cầu
+        tbody
+          each count, method in stats.byMethod
+            tr
+              td #[code #{method}]
+              td #{count}
+
+    article.card
+      h2 Thống kê theo đường dẫn
+      table.log-table
+        thead
+          tr
+            th Đường dẫn
+            th Số yêu cầu
+        tbody
+          each count, routePath in stats.byPath
+            tr
+              td #[code #{routePath}]
+              td #{count}
+
+  section.card.mt-20
+    h2 Nhật ký yêu cầu gần đây (đồng bộ với Server Logs)
+    table.log-table
+      thead
+        tr
+          th #
+          th Thời gian
+          th Phương thức
+          th Đường dẫn
+          th Mã trạng thái
+      tbody
+        each log in stats.recentLogs
+          tr
+            td #{log.id}
+            td #{log.timestamp}
+            td #[code #{log.method}]
+            td #[code #{log.path}]
+            td
+              span(class=`status-pill status-${log.status}`) #{log.status}

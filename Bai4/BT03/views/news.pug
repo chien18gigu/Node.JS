@@ -1,0 +1,16 @@
+extends layout
+
+block content
+  section.page-head
+    h1 Bản tin hệ thống (/news)
+    p Trạng thái phản hồi: #[strong HTTP 200 OK] · Tổng số bản tin: #{news.length}
+
+  section.news-grid
+    each item in news
+      article.card.news-card
+        .news-meta
+          span.badge.badge-info #{item.id}
+          span.badge.badge-muted #{item.category}
+          span.date #{item.publishedAt}
+        h2 #{item.title}
+        p #{item.summary}

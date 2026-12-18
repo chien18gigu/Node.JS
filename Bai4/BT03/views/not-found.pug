@@ -1,0 +1,11 @@
+extends layout
+
+block content
+  section.status-box.notfound-box
+    span.code-big.code-404 HTTP 404 — NOT FOUND
+    h1 Không tìm thấy đường dẫn truy cập
+    p Đường dẫn #[code #{requestedPath}] không tồn tại trên hệ thống giám sát.
+    .mini-links.center-links
+      a(href="/") Trang chủ (/)
+      a(href="/news") Bản tin (/news)
+      a(href="/stats") Thống kê (/stats)

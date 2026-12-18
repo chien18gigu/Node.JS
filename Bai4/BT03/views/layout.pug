@@ -1,0 +1,25 @@
+doctype html
+html(lang="vi")
+  head
+    meta(charset="UTF-8")
+    meta(name="viewport", content="width=device-width, initial-scale=1.0")
+    title #{pageTitle} | Giám sát truy cập — A Chiến
+    link(rel="stylesheet", href="/styles.css")
+  body
+    header.topbar
+      .container.topbar-inner
+        a.logo(href="/")
+          span.tag BT03
+          span Access Monitor
+        nav.menu
+          a(href="/", class=activeNav === 'home' ? 'active' : '') Trang chủ (/)
+          a(href="/news", class=activeNav === 'news' ? 'active' : '') Bản tin (/news)
+          a(href="/stats", class=activeNav === 'stats' ? 'active' : '') Thống kê (/stats)
+          a(href="/admin?code=chien2026", class=activeNav === 'admin' ? 'active' : '') Quản trị (/admin)
+
+    main.container.content
+      block content
+
+    footer.footer
+      .container
+        p Bài 03 — Hệ thống giám sát truy cập (Express &amp; Pug MVC) · Sinh viên: A Chiến

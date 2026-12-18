@@ -1,0 +1,16 @@
+extends layout
+
+block content
+  section.status-box.forbidden-box
+    span.code-big.code-403 HTTP 403 — FORBIDDEN
+    h1 Truy cập khu vực quản trị bị từ chối
+    p Mã truy cập giả lập bạn cung cấp (#[code #{attemptedCode}]) không hợp lệ hoặc bị thiếu.
+    p #{hintText}
+
+    form.inline-form.center-form(action="/admin", method="GET")
+      input(type="text", name="code", placeholder="Nhập mã truy cập: chien2026")
+      button.btn.btn-primary(type="submit") Xác thực lại
+
+    .mini-links.center-links
+      a(href="/admin?code=chien2026") Truy cập bằng mã mẫu (?code=chien2026)
+      a(href="/") Về trang chủ
